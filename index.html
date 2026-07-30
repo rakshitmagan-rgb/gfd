@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#180a12" />
+<title>Happy Girlfriend's Day</title>
+
+<!-- Premium type pairing: Playfair Display for emotion, Poppins for quiet UI moments -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient layer: lives behind every scene, never resets, ties the whole piece together -->
+  <canvas id="ember-field" aria-hidden="true"></canvas>
+
+  <!-- ============ SCENE 1 — LANDING ============ -->
+  <section id="scene-landing" class="scene scene--active" aria-label="Landing">
+    <div class="landing-hearts" aria-hidden="true"></div>
+
+    <div class="landing-content">
+      <p class="landing-eyebrow">a small film, just for you</p>
+      <button id="play-btn" class="play-button" type="button">
+        <span class="play-button__icon">&#9654;</span>
+        <span class="play-button__label">Play Our Story</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2 — FULLSCREEN VIDEO ============ -->
+  <section id="scene-video" class="scene" aria-label="Our story">
+    <video
+      id="story-video"
+      src="gfd.mp4"
+      autoplay
+      muted
+      playsinline
+      webkit-playsinline="true"
+      preload="auto"
+      disablePictureInPicture
+      controlsList="nodownload noplaybackrate"
+    ></video>
+    <button id="skip-btn" class="skip-button" type="button" aria-label="Skip video">Skip &#8250;</button>
+  </section>
+
+  <!-- ============ SCENE 3 — MESSAGE ============ -->
+  <section id="scene-message" class="scene" aria-label="Girlfriend's Day message">
+    <div class="bokeh" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="petals" aria-hidden="true"></div>
+    <div class="sparkles" aria-hidden="true"></div>
+
+    <div class="message-card" tabindex="-1">
+      <p class="message-kicker">To the one who makes ordinary days extraordinary</p>
+      <h1 class="message-title">Happy Girlfriend's&nbsp;Day <span class="heart-mark">&#10084;</span></h1>
+
+      <!-- ==== Replace the paragraph below with your own sweet message ==== -->
+      <p class="message-body" id="sweet-message">
+        Every love story is beautiful, but ours is my favorite &mdash; written in quiet mornings,
+        late-night calls, and a thousand small moments only we understand. You turn plain days
+        into memories I want to keep forever.
+      </p>
+      <!-- ==== End of editable message ==== -->
+
+      <p class="message-signature">Thank you for making every ordinary day feel special.</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

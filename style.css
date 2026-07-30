@@ -1,0 +1,524 @@
+/* =========================================================================
+   GIRLFRIEND'S DAY — CINEMATIC EXPERIENCE
+   -------------------------------------------------------------------------
+   Design tokens
+   Color:
+     --wine-950   #180a12   deepest background, night-plum
+     --wine-800   #331526   mid background, warm shadow
+     --rose-400   #e7a9b6   primary accent, dusty rose
+     --gold-400   #c9a06c   secondary accent, warm gold shimmer
+     --cream-100  #f7ece6   primary text on dark
+     --glass      rgba(255,255,255,0.08)  glass panel fill
+   Type:
+     Display  — 'Playfair Display' (emotion: title, message)
+     Body/UI  — 'Poppins' (quiet, modern support text)
+   Signature:
+     A continuous field of drifting embers/hearts that lives behind every
+     scene and never resets — the throughline that makes the three scenes
+     feel like one unbroken piece of film rather than three separate pages.
+   ========================================================================= */
+
+:root {
+  --wine-950: #180a12;
+  --wine-900: #220e1a;
+  --wine-800: #331526;
+  --wine-700: #46203a;
+  --rose-300: #f2c4cf;
+  --rose-400: #e7a9b6;
+  --rose-500: #d98ea0;
+  --gold-300: #ddb98a;
+  --gold-400: #c9a06c;
+  --cream-100: #f7ece6;
+  --cream-200: #ecdcd4;
+  --glass-fill: rgba(255, 255, 255, 0.07);
+  --glass-fill-strong: rgba(255, 255, 255, 0.11);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --shadow-deep: 0 30px 80px rgba(8, 3, 6, 0.55);
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Reset & base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  /* 100vh collapses/jumps on mobile as the browser chrome shows and hides;
+     100dvh tracks the *actual* visible viewport. Svh/lvh fallbacks cover
+     older engines that parse dvh but don't fully support it. */
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  overflow: hidden; /* prevent scrolling, per spec */
+  background: var(--wine-950);
+  overscroll-behavior: none; /* stop iOS/Android bounce & pull-to-refresh */
+  touch-action: pan-x pan-y; /* allow simple touch, block pinch-zoom/double-tap-zoom */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--cream-100);
+  -webkit-font-smoothing: antialiased;
+  position: fixed; /* belt-and-braces: locks body from any scroll/rubber-banding on iOS */
+  inset: 0;
+  -webkit-text-size-adjust: 100%;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* removes the ~300ms tap delay & double-tap-zoom on buttons */
+}
+
+/* ---------- Ambient ember/heart field (persists across all scenes) ---------- */
+#ember-field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------- Scene management ---------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.1s var(--ease-soft);
+  z-index: 2;
+  /* room for notches / home-indicator so nothing sits under them */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.scene--active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* =========================================================================
+   SCENE 1 — LANDING
+   ========================================================================= */
+#scene-landing {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(217, 142, 160, 0.18), transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(201, 160, 108, 0.14), transparent 50%),
+    linear-gradient(160deg, var(--wine-950) 0%, var(--wine-800) 55%, var(--wine-900) 100%);
+  background-size: 200% 200%;
+  animation: driftGradient 22s ease-in-out infinite;
+}
+
+@keyframes driftGradient {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 100% 60%; }
+  100% { background-position: 0% 0%; }
+}
+
+.landing-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landing-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.landing-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--rose-300);
+  opacity: 0.75;
+  font-weight: 300;
+}
+
+.play-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 44px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(231, 169, 182, 0.16), rgba(201, 160, 108, 0.12));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--cream-100);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 rgba(231, 169, 182, 0);
+  animation: pulseGlow 3.2s ease-in-out infinite;
+  transition: transform 0.5s var(--ease-silk), box-shadow 0.5s var(--ease-silk), background 0.4s ease;
+}
+
+.play-button__icon {
+  font-size: 0.9rem;
+  color: var(--gold-300);
+  transform: translateY(-1px);
+}
+
+.play-button:hover {
+  transform: translateY(-3px) scale(1.03);
+  background: linear-gradient(135deg, rgba(231, 169, 182, 0.24), rgba(201, 160, 108, 0.18));
+}
+
+.play-button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(231, 169, 182, 0.25), 0 20px 50px rgba(0,0,0,0.35); }
+  50%      { box-shadow: 0 0 0 16px rgba(231, 169, 182, 0), 0 20px 60px rgba(0,0,0,0.4); }
+}
+
+/* Fading out the whole landing scene on click */
+#scene-landing.is-leaving {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-soft);
+}
+
+/* =========================================================================
+   SCENE 2 — FULLSCREEN VIDEO
+   ========================================================================= */
+#scene-video {
+  background: #000;
+  overflow: hidden;
+  padding: 0; /* video should bleed fully edge-to-edge, including under notches */
+}
+
+#scene-video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#story-video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100vw;
+  max-height: 100vh;
+  box-sizing: border-box;
+  object-fit: contain; /* ensure the whole frame is visible without overflow */
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-soft);
+}
+
+#story-video.is-visible {
+  opacity: 1;
+}
+
+.skip-button {
+  position: absolute;
+  bottom: calc(34px + env(safe-area-inset-bottom));
+  right: calc(34px + env(safe-area-inset-right));
+  z-index: 4;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--cream-200);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: fadeInDelayed 1s var(--ease-soft) 1.6s forwards;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.skip-button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+@keyframes fadeInDelayed {
+  to { opacity: 1; }
+}
+
+/* =========================================================================
+   SCENE 3 — MESSAGE
+   ========================================================================= */
+#scene-message {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(242, 196, 207, 0.22), transparent 50%),
+    radial-gradient(circle at 85% 25%, rgba(221, 185, 138, 0.16), transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(217, 142, 160, 0.18), transparent 55%),
+    linear-gradient(165deg, var(--wine-950) 0%, var(--wine-700) 50%, var(--wine-900) 100%);
+  background-size: 220% 220%;
+  animation: driftGradient 26s ease-in-out infinite;
+  overflow: hidden;
+}
+
+/* Bokeh circles — soft, blurred, slowly floating */
+.bokeh { position: absolute; inset: 0; pointer-events: none; }
+
+.bokeh span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(6px);
+  opacity: 0.35;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.9), rgba(231,169,182,0.15) 60%, transparent 75%);
+  animation: bokehFloat linear infinite;
+}
+
+.bokeh span:nth-child(1) { width: 70px;  height: 70px;  left: 8%;  top: 70%;  animation-duration: 24s; animation-delay: -2s; }
+.bokeh span:nth-child(2) { width: 40px;  height: 40px;  left: 22%; top: 30%;  animation-duration: 19s; animation-delay: -6s; }
+.bokeh span:nth-child(3) { width: 100px; height: 100px; left: 68%; top: 65%;  animation-duration: 30s; animation-delay: -10s; }
+.bokeh span:nth-child(4) { width: 55px;  height: 55px;  left: 80%; top: 20%;  animation-duration: 21s; animation-delay: -4s; }
+.bokeh span:nth-child(5) { width: 30px;  height: 30px;  left: 45%; top: 80%;  animation-duration: 17s; animation-delay: -8s; }
+.bokeh span:nth-child(6) { width: 85px;  height: 85px;  left: 50%; top: 10%;  animation-duration: 27s; animation-delay: -13s; }
+
+@keyframes bokehFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(20px, -40px) scale(1.15); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.petals, .sparkles { position: absolute; inset: 0; pointer-events: none; }
+
+/* ---------- Glassmorphism message card ---------- */
+.message-card {
+  position: relative;
+  z-index: 5;
+  width: min(600px, 88vw);
+  max-height: 82vh;
+  max-height: 82dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* momentum scrolling inside the card on iOS */
+  scrollbar-width: none;
+  padding: 56px 48px;
+  text-align: center;
+  border-radius: 28px;
+  background: linear-gradient(160deg, var(--glass-fill-strong), var(--glass-fill));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(255,255,255,0.18);
+
+  opacity: 0;
+  transform: translateY(36px) scale(0.98);
+}
+
+.message-card::-webkit-scrollbar { display: none; }
+
+#scene-message.scene--active .message-card {
+  animation: cardRise 1.3s var(--ease-silk) 0.35s forwards;
+}
+
+@keyframes cardRise {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.message-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  opacity: 0.85;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+.message-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+  line-height: 1.25;
+  color: var(--cream-100);
+  margin-bottom: 26px;
+}
+
+.heart-mark {
+  color: var(--rose-400);
+  display: inline-block;
+  animation: heartBeat 2.4s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15%      { transform: scale(1.18); }
+  30%      { transform: scale(1); }
+  45%      { transform: scale(1.12); }
+  60%      { transform: scale(1); }
+}
+
+.message-body {
+  font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+  line-height: 1.85;
+  color: var(--cream-200);
+  font-weight: 300;
+  margin-bottom: 30px;
+}
+
+.message-signature {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--rose-300);
+  opacity: 0.95;
+}
+
+/* =========================================================================
+   FLOATING ELEMENTS (generated + positioned via script.js)
+   ========================================================================= */
+.floating-heart {
+  position: absolute;
+  bottom: -60px;
+  color: var(--rose-400);
+  opacity: 0.55;
+  will-change: transform, opacity;
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes floatUp {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.4; }
+  100% { transform: translate(var(--drift, 40px), -115vh) rotate(20deg); opacity: 0; }
+}
+
+.floating-petal {
+  position: absolute;
+  top: -40px;
+  border-radius: 60% 0 60% 0;
+  background: linear-gradient(135deg, var(--rose-300), var(--rose-500));
+  opacity: 0.6;
+  will-change: transform, opacity;
+  animation-name: petalFall;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
+
+@keyframes petalFall {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.65; }
+  100% { transform: translate(var(--drift, -60px), 110vh) rotate(240deg); opacity: 0; }
+}
+
+.spark {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gold-300);
+  box-shadow: 0 0 8px 2px rgba(201, 160, 108, 0.7);
+  animation-name: sparkTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes sparkTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50%      { opacity: 0.9; transform: scale(1); }
+}
+
+/* =========================================================================
+   RESPONSIVE
+   Breakpoints target real device classes, not arbitrary numbers:
+     ≤1024px  tablets (iPad and Android tablets, portrait & landscape)
+     ≤768px   large phones / small tablets
+     ≤420px   standard phones (iPhone SE up to Pro Max width)
+     ≤360px   compact/older Android phones
+     landscape + short-height  phones rotated sideways
+   ========================================================================= */
+
+@media (max-width: 1024px) {
+  .message-card { width: min(560px, 86vw); }
+}
+
+@media (max-width: 768px) {
+  .landing-content { gap: 22px; }
+  .play-button {
+    padding: 18px 34px;
+    font-size: 1.02rem;
+    gap: 10px;
+    min-height: 44px; /* Apple/Google recommended minimum touch target */
+  }
+  .message-card { padding: 42px 28px; border-radius: 22px; }
+  .message-title { margin-bottom: 20px; }
+  .skip-button {
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    right: calc(22px + env(safe-area-inset-right));
+    padding: 10px 18px;
+    font-size: 0.76rem;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 420px) {
+  .message-card { padding: 34px 20px; width: 92vw; border-radius: 20px; }
+  .landing-eyebrow { font-size: 0.68rem; letter-spacing: 0.24em; }
+  .play-button { padding: 16px 28px; font-size: 0.95rem; }
+  .message-kicker { font-size: 0.66rem; margin-bottom: 14px; }
+  .message-body { margin-bottom: 24px; }
+}
+
+@media (max-width: 360px) {
+  .play-button { padding: 15px 24px; font-size: 0.88rem; gap: 8px; }
+  .message-card { padding: 28px 16px; }
+  .message-title { font-size: 1.55rem; }
+}
+
+/* Phones in landscape: viewport is short, so shrink vertical rhythm
+   and let the card scroll internally rather than overflow the screen */
+@media (max-height: 500px) and (orientation: landscape) {
+  .landing-content { gap: 14px; }
+  .landing-eyebrow { display: none; }
+  .play-button { padding: 13px 26px; font-size: 0.9rem; }
+  .message-card {
+    padding: 22px 36px;
+    max-height: 94dvh;
+    max-height: 94vh;
+  }
+  .message-kicker { margin-bottom: 8px; }
+  .message-title { font-size: 1.5rem; margin-bottom: 12px; }
+  .message-body { margin-bottom: 14px; line-height: 1.55; }
+  .skip-button { bottom: 12px; right: 12px; padding: 7px 14px; }
+}
+
+/* Tablets in portrait get a slightly larger, centered card rather than
+   stretching to the same proportions as a phone */
+@media (min-width: 600px) and (max-width: 900px) and (orientation: portrait) {
+  .message-card { width: min(620px, 78vw); padding: 60px 56px; }
+}
+
+/* Foldables / very narrow widths as a last-resort safety net */
+@media (max-width: 280px) {
+  .message-card { padding: 22px 14px; }
+  .play-button { padding: 12px 18px; font-size: 0.8rem; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+  }
+}
